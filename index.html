@@ -1,32 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        const caption = document.createElement('div');
+<title>FoodieGraphic | Poster Gallery</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #111;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 45px 20px;
+    background: #1d1d1d;
+}
+
+header h1 {
+    font-size: 42px;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #bbb;
+    margin-top: 12px;
+}
+
+.gallery {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 30px;
+}
+
+.card {
+    background: #222;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.poster-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.poster-button img {
+    display: block;
+    width: 100%;
+    height: 350px;
+    object-fit: contain;
+    background: #181818;
+}
+
+.caption {
+    padding: 18px;
+}
+
+.caption strong {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.caption span {
+    display: block;
+    color: #bbb;
+    font-size: 14px;
+}
+
+dialog {
+    border: none;
+    border-radius: 10px;
+    padding: 20px;
+    background: #181818;
+    color: white;
+    max-width: 95vw;
+    max-height: 95vh;
+}
+
+dialog::backdrop {
+    background: rgba(0,0,0,.9);
+}
+
+.viewer-image {
+    display: block;
+    max-width: 85vw;
+    max-height: 75vh;
+    object-fit: contain;
+}
+
+.close-button {
+    display: block;
+    margin: 15px 0 0 auto;
+    padding: 10px 20px;
+    background: #444;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>FoodieGraphic</h1>
+    <p>Creative Poster Gallery</p>
+</header>
+
+<main>
+    <section class="gallery" id="gallery"></section>
+</main>
+
+<dialog id="imageViewer">
+
+    <img
+        id="viewerImage"
+        class="viewer-image"
+        alt="Enlarged poster">
+
+    <button
+        id="closeViewer"
+        class="close-button"
+        type="button">
+        Close
+    </button>
+
+</dialog>
+
+<footer>
+    FoodieGraphic
+</footer>
+
+<script>
+
+/*
+====================================
+POSTER COLLECTION
+====================================
+*/
+
+const posters = [
+
+    {
+        title: "Nosferatu",
+        detail: "Theatrical Poster",
+        image: "images/nosferatu.jpg"
+    },
+
+    {
+        title: "Bus Stop",
+        detail: "Theatrical Poster",
+        image: "images/bus-stop.jpg"
+    },
+
+    {
+        title: "Kings Mountain",
+        detail: "Theatrical Poster",
+        image: "images/kings-mountain.jpg"
+    }
+
+];
+
+
+/*
+====================================
+GALLERY ELEMENTS
+====================================
+*/
+
+const gallery =
+    document.getElementById('gallery');
+
+const viewer =
+    document.getElementById('imageViewer');
+
+const viewerImage =
+    document.getElementById('viewerImage');
+
+
+/*
+====================================
+BUILD POSTER GALLERY
+====================================
+*/
+
+function buildGallery() {
+
+    gallery.innerHTML = '';
+
+    posters.forEach(function(poster) {
+
+        const card =
+            document.createElement('article');
+
+        card.className = 'card';
+
+        const button =
+            document.createElement('button');
+
+        button.className = 'poster-button';
+        button.type = 'button';
+
+        const image =
+            document.createElement('img');
+
+        image.src = poster.image;
+        image.alt = poster.title;
+        image.loading = 'lazy';
+
+        button.appendChild(image);
+
+        button.addEventListener(
+            'click',
+            function() {
+
+                viewerImage.src = poster.image;
+                viewerImage.alt = poster.title;
+
+                viewer.showModal();
+
+            }
+        );
+
+        const caption =
+            document.createElement('div');
 
         caption.className = 'caption';
 
-
-        const title = document.createElement('strong');
+        const title =
+            document.createElement('strong');
 
         title.textContent = poster.title;
 
-
-        const detail = document.createElement('span');
+        const detail =
+            document.createElement('span');
 
         detail.textContent = poster.detail;
 
-
         caption.appendChild(title);
-
         caption.appendChild(detail);
 
-
-        // Assemble card
-
         card.appendChild(button);
-
         card.appendChild(caption);
-
-
-        // Add card to gallery
 
         gallery.appendChild(card);
 
@@ -47,7 +289,6 @@ document.getElementById('closeViewer')
         viewer.close();
 
     });
-
 
 viewer.addEventListener('click', function(event) {
 
